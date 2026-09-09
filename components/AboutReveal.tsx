@@ -8,6 +8,7 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import Reveal from "@/components/Reveal";
 
 function ScrollRevealText({
   children,
@@ -72,8 +73,6 @@ function Char({
     </motion.span>
   );
 }
-
-import Reveal from "@/components/Reveal";
 
 const skills = [
   { name: "HTML", icon: "html" },

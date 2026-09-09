@@ -17,7 +17,6 @@ export default function Home() {
       <div className="relative z-10 -mt-[100svh] bg-neutral-950 md:-mt-[100vh]">
         <AboutReveal />
         <BentoGrid />
-        {/* <ShowcaseCarousel />  Disabling carousel for now to focus on vertical flow or if needed enable it */}
         <Testimonial />
         <GamesGrid />
         <PhotoboothGrid />

@@ -34,9 +34,9 @@ const experiences = [
   {
     role: "Internship FullStack Web Developer",
     place: "KPKNL Bogor",
-    period: "23 February - Now",
+    period: "February - August 2026",
     description:
-      "Transforming Post-Auction Administration into a Seamless, Digitized Experience.",
+      "Transformed post-auction administration into a seamless, digitized experience.",
   },
 ];
 

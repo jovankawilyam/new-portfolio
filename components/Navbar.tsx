@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import clsx from "clsx";
-import NotesModal from "./NotesModal";
 
 const menuItems = [
   { title: "HOME", href: "/" },
@@ -18,12 +17,10 @@ const socialLinks = [
     href: "https://www.linkedin.com/in/jovanka-muzaki-84011337a/",
   },
   { title: "GitHub", href: "https://github.com/jovankawilyam" },
-  { title: "Notes" },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isNotesOpen, setIsNotesOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -34,8 +31,6 @@ export default function Navbar() {
 
   return (
     <>
-      <NotesModal isOpen={isNotesOpen} onClose={() => setIsNotesOpen(false)} />
-
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -110,27 +105,17 @@ export default function Navbar() {
                   Socials
                 </h3>
                 <div className="flex flex-col gap-2 md:items-end">
-                  {socialLinks.map((link) =>
-                    link.href ? (
-                      <a
-                        key={link.title}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xl font-medium text-white hover:text-amber-500 transition-colors text-right"
-                      >
-                        {link.title}
-                      </a>
-                    ) : (
-                      <button
-                        key={link.title}
-                        onClick={() => setIsNotesOpen(true)}
-                        className="text-xl font-medium text-white hover:text-amber-500 transition-colors text-right"
-                      >
-                        {link.title}
-                      </button>
-                    ),
-                  )}
+                  {socialLinks.map((link) => (
+                    <a
+                      key={link.title}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xl font-medium text-white hover:text-amber-500 transition-colors text-right"
+                    >
+                      {link.title}
+                    </a>
+                  ))}
                 </div>
               </motion.div>
 

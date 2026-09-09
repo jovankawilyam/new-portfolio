@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 type PaymentMethodId = "qris" ;
@@ -65,7 +65,6 @@ function isPromoCode(value: string): value is PromoCode {
 export default function CheckoutDemo({ onComplete, gameTitle = "Premium Access Plan" }: { onComplete?: () => void; gameTitle?: string }) {
   const [method, setMethod] = useState<PaymentMethodId>("qris");
   const [status, setStatus] = useState<"details" | "processing" | "show_qris" | "success">("details");
-  const [, setCountdown] = useState(900);
 
   // States Tambahan Baru untuk mendukung kode promo tanpa merusak state utama
   const [promoInput, setPromoInput] = useState("");
@@ -83,14 +82,6 @@ export default function CheckoutDemo({ onComplete, gameTitle = "Premium Access P
   const totalAmount = Math.max(basePrice - discount, 0);
   const effectiveAdminFee = appliedPromo?.freeAdmin ? 0 : adminFee;
   const finalAmount = totalAmount + effectiveAdminFee;
-
-
-
-  useEffect(() => {
-    if (status === "success") return;
-    const timer = setInterval(() => setCountdown((prev) => (prev > 0 ? prev - 1 : 900)), 1000);
-    return () => clearInterval(timer);
-  }, [status]);
 
   const applyPromoCode = () => {
     const normalizedPromoInput = promoInput.trim().toUpperCase();
