@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 
 type Game = {
   title: string;
-  href: string;
+  slug: string;
   image: string;
   type: string;
   tags: string[];
@@ -18,7 +18,7 @@ type Game = {
 const photobooth: Game[] = [
   {
     title: "Photobooth IBIK",
-    href: "https://photobooth-vintage.vercel.app/",
+    slug: "photobooth-ibik",
     image: "/images/vintage.png",
     type: "Creative Tool",
     tags: ["Camera", "Vintage", "UI"],
@@ -28,7 +28,7 @@ const photobooth: Game[] = [
   },
   {
     title: "Photobooth Bounty",
-    href: "https://photobooth-bounty.vercel.app/",
+    slug: "photobooth-bounty",
     image: "/images/bounty.png",
     type: "Creative Tool",
     tags: ["Camera", "UI", "Photo"],
@@ -38,7 +38,7 @@ const photobooth: Game[] = [
   },
   {
     title: "Photobooth Birthday",
-    href: "https://birthday-nayla.vercel.app/",
+    slug: "photobooth-birthday",
     image: "/images/photobooth-birthday.png",
     type: "Creative Tool",
     tags: ["Camera", "UI", "Photo"],
@@ -46,11 +46,17 @@ const photobooth: Game[] = [
       "Automatic browser-based photobooth experience with themed output and simple capture flow.",
       
   },
+  {
+    title: "Photobooth Rindubooth",
+    slug: "photobooth-rindubooth",
+    image: "/images/rindubooth.png",
+    type: "Creative Tool",
+    tags: ["Camera", "UI", "Photo"],
+    description:
+      "Browser-based photobooth for LDR couples with shared room codes, turn-based camera capture, filters, and downloadable 6-shot strips.",
+      
+  },
 ];
-
-function isExternalLink(href: string) {
-  return href.startsWith("http");
-}
 
 export default function PhotoboothGrid() {
   const [maintenanceGame, setMaintenanceGame] = useState<string | null>(null);
@@ -63,9 +69,7 @@ export default function PhotoboothGrid() {
       return;
     }
 
-    // Redirect to a dedicated checkout page in a new tab
-    const checkoutUrl = `/checkout?title=${encodeURIComponent(game.title)}&url=${encodeURIComponent(game.href)}`;
-    window.open(checkoutUrl, "_blank");
+    window.open(`/checkout?item=${encodeURIComponent(game.slug)}`, "_blank");
   };
 
   return (
@@ -94,12 +98,8 @@ export default function PhotoboothGrid() {
           {photobooth.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.15} className="h-full">
               <a
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item)}
-                target={isExternalLink(item.href) ? "_blank" : undefined}
-                rel={
-                  isExternalLink(item.href) ? "noopener noreferrer" : undefined
-                }
+                 href={`/checkout?item=${encodeURIComponent(item.slug)}`}
+                 onClick={(e) => handleLinkClick(e, item)}
                 className="group relative block rounded-2xl border border-white/10 bg-neutral-900 p-4 transition-all duration-500 hover:-translate-y-2 hover:border-amber-500/50 hover:shadow-[0_15px_30px_rgba(245,158,11,0.05)]"
               >
                 {/* Polaroid Film Frame Container */}

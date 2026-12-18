@@ -7,6 +7,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import clsx from "clsx";
 import Reveal from "@/components/Reveal";
 
@@ -124,11 +125,14 @@ export default function AboutReveal() {
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 md:gap-8">
               {skills.map((skill) => (
-                <img
+                <Image
                   key={skill.name}
                   src={`https://skillicons.dev/icons?i=${skill.icon}`}
                   alt={skill.name}
                   title={skill.name}
+                  width={56}
+                  height={56}
+                  unoptimized
                   className="h-10 w-10 md:h-14 md:w-14 transition-transform hover:scale-110"
                 />
               ))}

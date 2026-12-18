@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import clsx from "clsx";
 
@@ -204,7 +205,7 @@ function AchievementCard({ item }: { item: Achievement }) {
   if (item.image) {
     return (
       <div className="relative flex items-center justify-center overflow-hidden rounded-lg h-[120px] md:h-[150px] lg:h-[180px] shadow-md border border-white/5 bg-neutral-900/50 p-2">
-        <img src={item.image} alt={item.title} className="h-full w-full object-contain drop-shadow-md" />
+        <Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-contain drop-shadow-md" />
       </div>
     );
   }

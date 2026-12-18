@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 
 type Game = {
   title: string;
-  href: string;
+  slug: string;
   image: string;
   type: string;
   tags: string[];
@@ -20,7 +20,7 @@ type Game = {
 const games: Game[] = [
   {
     title: "Neon Hand Hockey",
-    href: "https://gameneonhandhockey-byjovanka.vercel.app/",
+    slug: "neon-hand-hockey",
     image: "/images/maintance.png",
     type: "Arcade Game",
     tags: ["Game", "Neon", "Web", "2P"],
@@ -31,7 +31,7 @@ const games: Game[] = [
   },
   {
     title: "Pic Game Puzzle",
-    href: "https://pic-puzzle-cam.vercel.app/",
+    slug: "pic-game-puzzle",
     image: "/images/puzzle-cam.png",
     type: "Game",
     tags: ["Game", "Puzzle", "Web", "1P"],
@@ -43,7 +43,7 @@ const games: Game[] = [
   },
   {
     title: "Cyber Connect",
-    href: "https://cyber-connect-cam.vercel.app/",
+    slug: "cyber-connect",
     image: "/images/cyber.png",
     type: "Game",
     tags: ["Game", "Web", "Puzzle", "2P"],
@@ -55,7 +55,7 @@ const games: Game[] = [
   },
   {
     title: "Car Racer Cam",
-    href: "https://car-racer-cam.vercel.app/",
+    slug: "car-racer-cam",
     image: "/images/maintance.png",
     type: "Game",
     tags: ["Game", "Race", "Web", "2P"],
@@ -66,7 +66,7 @@ const games: Game[] = [
   },
   {
     title: "Mounth Battle",
-    href: "https://mounth-battle.vercel.app/",
+    slug: "mounth-battle",
     image: "/images/mounth-battle.png",
     type: "Game",
     tags: ["Game", "Battle", "Web", "2P"],
@@ -77,7 +77,7 @@ const games: Game[] = [
   },
   {
     title: "Gesture Rush",
-    href: "https://gesture-rush.vercel.app/",
+    slug: "gesture-rush",
     image: "/images/gesture-rush.png",
     type: "Game",
     tags: ["Game", "Rhythm", "Web", "2P"],
@@ -88,7 +88,7 @@ const games: Game[] = [
   },
   {
     title: "Adu Jari",
-    href: "https://adu-jari.vercel.app/",
+    slug: "adu-jari",
     image: "/images/adu-jari.png",
     type: "Game",
     tags: ["Game", "Rhythm", "Web", "2P"],
@@ -99,7 +99,7 @@ const games: Game[] = [
   },
   {
     title: "Duel Kata",
-    href: "https://adu-kata.vercel.app/",
+    slug: "duel-kata",
     image: "/images/adu-kata.png",
     type: "Game",
     tags: ["Game", "Word", "Web", "2P"],
@@ -109,10 +109,6 @@ const games: Game[] = [
     isComingSoon: false,
   },
 ];
-
-function isExternalLink(href: string) {
-  return href.startsWith("http");
-}
 
 export default function GamesGrid() {
   const [maintenanceGame, setMaintenanceGame] = useState<string | null>(null);
@@ -131,9 +127,7 @@ export default function GamesGrid() {
       return;
     }
 
-    // Redirect to a dedicated checkout page in a new tab
-    const checkoutUrl = `/checkout?title=${encodeURIComponent(game.title)}&url=${encodeURIComponent(game.href)}`;
-    window.open(checkoutUrl, "_blank");
+    window.open(`/checkout?item=${encodeURIComponent(game.slug)}`, "_blank");
   };
 
   return (
@@ -163,12 +157,8 @@ export default function GamesGrid() {
           {games.map((game, index) => (
             <Reveal key={game.title} delay={index * 0.04} className="h-full">
               <a
-                href={game.href}
-                onClick={(e) => handleLinkClick(e, game)}
-                target={isExternalLink(game.href) ? "_blank" : undefined}
-                rel={
-                  isExternalLink(game.href) ? "noopener noreferrer" : undefined
-                }
+                 href={`/checkout?item=${encodeURIComponent(game.slug)}`}
+                 onClick={(e) => handleLinkClick(e, game)}
                 className="group relative flex h-full min-h-[360px] flex-col overflow-hidden rounded-lg border border-white/10 bg-neutral-900 text-white transition duration-500 hover:-translate-y-1 hover:border-amber-500/70 hover:bg-neutral-800 sm:min-h-[400px]"
               >
                 <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-neutral-950">
